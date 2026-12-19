@@ -1,3 +1,4 @@
+
 trigger:
 - main
 
@@ -6,6 +7,7 @@ pool:
 
 steps:
 
+# Step 1: Get Secret from Azure Key Vault
 - task: AzureKeyVault@2
   displayName: 'Get Secret from Azure Key Vault'
   inputs:
@@ -14,7 +16,9 @@ steps:
     SecretsFilter: 'mayur2777'
     RunAsPreJob: true
 
-- script: |
-    echo "Secret successfully downloaded from Key Vault"
-    echo "Secret is available to the pipeline"
-  displayName: 'Verify Key Vault Secret'
+# Step 2: Check Secret Length
+- bash: |
+    echo "Secret length: ${#DBPASSWORD}"
+  displayName: 'Check Secret Length'
+  env:
+    DBPASSWORD: $(mayur2777)
